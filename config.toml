@@ -1,0 +1,10 @@
+[theme]
+base = "light"
+primaryColor = "#1a73e8"
+
+[server]
+maxUploadSize = 50
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
