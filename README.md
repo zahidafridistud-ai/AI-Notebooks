@@ -23,6 +23,16 @@ streamlit run app.py
 ```
 Get a free key at <https://aistudio.google.com/apikey>. No key? Run `AI_NOTEBOOK_DEMO=1 streamlit run app.py` to explore the UI with a fake offline AI.
 
+## GitHub file names (important)
+Folders and names must match exactly (lowercase, no spaces). `app.py` sits at the top level; the `core` folder sits next to it:
+```
+app.py   requirements.txt   packages.txt   README.md   Dockerfile   .gitignore
+core/__init__.py  core/config.py  core/db.py  core/ingest.py  core/llm.py
+core/rag.py  core/chat.py  core/research.py  core/studio.py  core/fake.py
+```
+Creating a file inside a folder on github.com: *Add file → Create new file*, then type the **full path** in the name box, e.g. `core/db.py` (typing `/` creates the folder), paste the code, *Commit*.
+Required to run: `app.py`, `requirements.txt` and the `core/` files. Optional: `Dockerfile`, `tests/`, `scripts/`, `.streamlit/`, `.env.example`.
+
 ## 2. Put it on GitHub
 ```bash
 git init && git add . && git commit -m "AI Notebook"
