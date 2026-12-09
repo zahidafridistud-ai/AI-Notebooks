@@ -1,13 +1,27 @@
 """AI Notebook — a self-hosted NotebookLM-style study app (Streamlit + Gemini + LangChain + FAISS + SQLite)."""
 import io
 import os
+import sys
+from pathlib import Path
 
 import streamlit as st
 
-from core import chat, config, db, ingest, rag, research, studio
-from core.llm import LLMError
-
 st.set_page_config(page_title="AI Notebook", page_icon="📓", layout="wide", initial_sidebar_state="auto")
+
+# Make sure the project folder is importable, and give a clear message if files were uploaded wrongly to GitHub.
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+_missing = [f"core/{n}.py" for n in ("config", "db", "ingest", "llm", "rag", "chat", "research", "studio")
+            if not (ROOT / "core" / f"{n}.py").exists()]
+if _missing:
+    st.error("Some project files are missing from your GitHub repository, so the app cannot start.")
+    st.markdown("**Missing files** (they must be inside a folder named `core`, in the same place as `app.py`):")
+    st.code("\n".join(_missing))
+    st.caption(f"app.py is located at: {ROOT}")
+    st.stop()
+
+from core import chat, config, db, ingest, rag, research, studio  # noqa: E402
+from core.llm import LLMError  # noqa: E402
 db.init()
 
 # ------------------------------------------------------------------ theme
